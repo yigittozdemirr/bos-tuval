@@ -1,0 +1,6 @@
+e2e
+test
+scripts
+docs
+node_modules
+.env*

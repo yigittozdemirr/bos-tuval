@@ -1,0 +1,388 @@
+{
+  "ozet": {
+    "model": "gemini-3.5-flash-lite",
+    "sema": "14/14",
+    "islem": "14/14",
+    "tur": "14/14",
+    "alanlar": "14/14",
+    "ayni": "3/14",
+    "ortalamaMs": 3592,
+    "ortalamaGiris": 867,
+    "ortalamaCikis": 105
+  },
+  "sonuc": [
+    {
+      "istek": "Yılbaşına geri sayım koy",
+      "sema": true,
+      "ms": 3919,
+      "token": {
+        "giris": 838,
+        "cikis": 121
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "ekle",
+        "message": "Yılbaşına kalan süreyi gösteren geri sayım kutusu eklendi.",
+        "widget": {
+          "type": "countdown",
+          "title": "Yılbaşına Kalan",
+          "w": 4,
+          "h": 2,
+          "color": "mor",
+          "target": "2027-01-01T00:00",
+          "progress": false
+        }
+      }
+    },
+    {
+      "istek": "15 Ocak 2027 saat 09:00'daki final sınavıma geri sayım koy, ilerleme çubuğu da olsun",
+      "sema": true,
+      "ms": 3693,
+      "token": {
+        "giris": 862,
+        "cikis": 117
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "ekle",
+        "message": "Final sınavı için ilerleme çubuklu geri sayım eklendi.",
+        "widget": {
+          "type": "countdown",
+          "title": "Final Sınavı",
+          "w": 4,
+          "h": 2,
+          "color": "mor",
+          "target": "2027-01-15T09:00",
+          "progress": true
+        }
+      }
+    },
+    {
+      "istek": "Final sınavıma geri sayım koy",
+      "sema": true,
+      "ms": 5027,
+      "token": {
+        "giris": 837,
+        "cikis": 27
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "sor",
+        "message": "Final sınavınızın tarihi ve saati nedir?"
+      }
+    },
+    {
+      "istek": "Bugünkü yapılacaklarım: ödevi teslim et, markete git, spor yap",
+      "sema": true,
+      "ms": 1456,
+      "token": {
+        "giris": 846,
+        "cikis": 158
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "ekle",
+        "message": "Bugünkü yapılacaklar listesi eklendi.",
+        "widget": {
+          "type": "todo",
+          "title": "Bugünkü Yapılacaklar",
+          "w": 3,
+          "h": 3,
+          "color": "mavi",
+          "items": [
+            {
+              "text": "ödevi teslim et",
+              "done": false
+            },
+            {
+              "text": "markete git",
+              "done": false
+            },
+            {
+              "text": "spor yap",
+              "done": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "istek": "İstanbul hava durumu",
+      "sema": true,
+      "ms": 4611,
+      "token": {
+        "giris": 833,
+        "cikis": 97
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "ekle",
+        "message": "İstanbul için hava durumu kutusu eklendi.",
+        "widget": {
+          "type": "weather",
+          "title": "İstanbul Hava Durumu",
+          "w": 3,
+          "h": 2,
+          "color": "mavi",
+          "city": "İstanbul",
+          "days": 1
+        }
+      }
+    },
+    {
+      "istek": "İzmir için haftalık hava durumu göster",
+      "sema": true,
+      "ms": 4242,
+      "token": {
+        "giris": 839,
+        "cikis": 106
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "ekle",
+        "message": "İzmir için haftalık hava durumu widget'ı eklendi.",
+        "widget": {
+          "type": "weather",
+          "title": "İzmir Hava Durumu",
+          "w": 5,
+          "h": 3,
+          "color": "mavi",
+          "city": "İzmir",
+          "days": 7
+        }
+      }
+    },
+    {
+      "istek": "Tokyo'da saat kaç, hep göreyim",
+      "sema": true,
+      "ms": 5579,
+      "token": {
+        "giris": 840,
+        "cikis": 87
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "ekle",
+        "message": "Tokyo saati eklendi.",
+        "widget": {
+          "type": "clock",
+          "title": "Tokyo Saati",
+          "w": 3,
+          "h": 2,
+          "color": "mavi",
+          "timezone": "Asia/Tokyo"
+        }
+      }
+    },
+    {
+      "istek": "Not al: anneme doğum günü hediyesi bakılacak",
+      "sema": true,
+      "ms": 6777,
+      "token": {
+        "giris": 842,
+        "cikis": 103
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": true,
+      "cevap": {
+        "action": "ekle",
+        "message": "Anneme doğum günü hediyesi için bir not eklendi.",
+        "widget": {
+          "type": "note",
+          "title": "Doğum Günü Hediyesi",
+          "w": 3,
+          "h": 2,
+          "color": "mercan",
+          "text": "Anneme doğum günü hediyesi bakılacak"
+        }
+      }
+    },
+    {
+      "istek": "GitHub ve YouTube linklerini koy",
+      "sema": true,
+      "ms": 4041,
+      "token": {
+        "giris": 836,
+        "cikis": 142
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "ekle",
+        "message": "GitHub ve YouTube bağlantıları eklendi.",
+        "widget": {
+          "type": "link",
+          "title": "Faydalı Linkler",
+          "w": 3,
+          "h": 2,
+          "color": "mor",
+          "links": [
+            {
+              "name": "GitHub",
+              "url": "https://github.com/"
+            },
+            {
+              "name": "YouTube",
+              "url": "https://youtube.com/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "istek": "Sınav notlarımın grafiği: matematik 70, fizik 85, kimya 60",
+      "sema": true,
+      "ms": 1049,
+      "token": {
+        "giris": 855,
+        "cikis": 182
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": true,
+      "cevap": {
+        "action": "ekle",
+        "message": "Sınav notlarını gösteren bir grafik eklendi.",
+        "widget": {
+          "type": "chart",
+          "title": "Sınav Notları",
+          "w": 5,
+          "h": 3,
+          "color": "mavi",
+          "kind": "bar",
+          "unit": "Puan",
+          "data": [
+            {
+              "label": "Matematik",
+              "value": 70
+            },
+            {
+              "label": "Fizik",
+              "value": 85
+            },
+            {
+              "label": "Kimya",
+              "value": 60
+            }
+          ]
+        }
+      }
+    },
+    {
+      "istek": "Geri sayıma ilerleme çubuğu ekle",
+      "sema": true,
+      "ms": 3985,
+      "token": {
+        "giris": 930,
+        "cikis": 126
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "guncelle",
+        "message": "Geri sayım kutusuna ilerleme çubuğu eklendi.",
+        "id": "final001",
+        "widget": {
+          "type": "countdown",
+          "title": "Final",
+          "w": 4,
+          "h": 2,
+          "color": "mavi",
+          "target": "2027-01-15T09:00",
+          "progress": true
+        }
+      }
+    },
+    {
+      "istek": "Hava durumu kutusunu sağ üste taşı",
+      "sema": true,
+      "ms": 876,
+      "token": {
+        "giris": 929,
+        "cikis": 119
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "guncelle",
+        "message": "Hava durumu kutusu sağ üste taşındı.",
+        "id": "hava0001",
+        "widget": {
+          "type": "weather",
+          "title": "İstanbul",
+          "w": 3,
+          "h": 2,
+          "color": "yesil",
+          "city": "İstanbul",
+          "days": 1
+        },
+        "position": "ust-sag"
+      }
+    },
+    {
+      "istek": "Hava durumunu sil",
+      "sema": true,
+      "ms": 744,
+      "token": {
+        "giris": 924,
+        "cikis": 37
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": true,
+      "cevap": {
+        "action": "sil",
+        "message": "İstanbul hava durumu kutusu silindi.",
+        "id": "hava0001"
+      }
+    },
+    {
+      "istek": "Bana bir şarkı çal",
+      "sema": true,
+      "ms": 4290,
+      "token": {
+        "giris": 925,
+        "cikis": 41
+      },
+      "islem": true,
+      "tur": true,
+      "alanlar": true,
+      "ayni": false,
+      "cevap": {
+        "action": "reddet",
+        "message": "Müzik çalma yeteneğim yok, ancak not alabilir veya yapılacaklar listesi oluşturabilirim."
+      }
+    }
+  ]
+}

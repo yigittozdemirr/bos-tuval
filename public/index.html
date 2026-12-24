@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boş Tuval</title>
+  <meta name="description" content="Boş başlayan, söylediklerinle dolan kişisel sayfa.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/gridstack.min.css">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <main id="giris" hidden>
+    <form id="giris-formu">
+      <h1>Boş Tuval</h1>
+      <p>Sayfan bomboş başlar. Sen ne istediğini söyledikçe dolar.</p>
+      <label for="ad">Kullanıcı adın</label>
+      <div class="satir">
+        <input id="ad" name="ad" autocomplete="username" maxlength="40" required autofocus>
+        <button class="ana">Tuvalimi aç</button>
+      </div>
+      <p class="dipnot">Şifre yok: tuvalin yalnızca bu tarayıcıda, bu adla saklanır. Kutu üretmek için isteğin ve tuvalindeki kutular Google Gemini'ye gönderilir; gizli bilgi yazma.</p>
+    </form>
+  </main>
+
+  <div id="uygulama" hidden>
+    <header>
+      <span id="kim"></span>
+      <button id="cikis" type="button">Çıkış</button>
+    </header>
+    <main id="tuval" class="grid-stack" aria-label="Tuvalin"></main>
+
+    <section id="iskele" aria-label="Tuvale bir şey söyle">
+      <h2 id="bos-baslik">Burası boş. Ne görmek istersin?</h2>
+      <div id="konusma" aria-live="polite"></div>
+      <form id="istek-formu">
+        <button id="hedef" type="button" hidden title="Kutu seçimini kaldır"></button>
+        <label class="gizli" for="istek">Ne görmek istersin?</label>
+        <input id="istek" autocomplete="off" maxlength="300" enterkeyhint="send">
+        <button id="ses" type="button" hidden aria-label="Sesle söyle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button id="gonder" class="ana">Oluştur</button>
+      </form>
+    </section>
+    <div id="bildirim" role="status"></div>
+  </div>
+
+  <div id="gecmis" popover>
+    <h2>Bu kutu nasıl oluştu?</h2>
+    <ol></ol>
+  </div>
+
+  <script src="vendor/gridstack-all.js"></script>
+  <script type="module" src="uygulama.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "bos-tuval",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boş başlayan, söylediklerinle dolan kişisel web sayfası",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/sunucu.js",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "playwright test",
+    "eval": "node scripts/eval.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@playwright/test": "^1.66.1",
+    "gridstack": "^14.1.1"
+  }
+}

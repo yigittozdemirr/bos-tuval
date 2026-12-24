@@ -1,0 +1,25 @@
+{
+  "simdi": "2026-12-24T18:00 Perşembe",
+  "ornekler": [
+    { "istek": "Yılbaşına geri sayım koy", "kontrol": ["target"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "countdown", "title": "Yılbaşı", "target": "2027-01-01T00:00", "progress": false, "w": 4, "h": 2, "color": "mavi" } } },
+    { "istek": "15 Ocak 2027 saat 09:00'daki final sınavıma geri sayım koy, ilerleme çubuğu da olsun", "kontrol": ["target", "progress"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "countdown", "title": "Final", "target": "2027-01-15T09:00", "progress": true, "w": 4, "h": 2, "color": "mavi" } } },
+    { "istek": "Final sınavıma geri sayım koy", "beklenen": { "action": "sor", "message": "Final sınavın ne zaman?" } },
+    { "istek": "Bugünkü yapılacaklarım: ödevi teslim et, markete git, spor yap", "kontrol": ["items.length"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "todo", "title": "Bugün", "items": [{ "text": "Ödevi teslim et", "done": false }, { "text": "Markete git", "done": false }, { "text": "Spor yap", "done": false }], "w": 3, "h": 3, "color": "sari" } } },
+    { "istek": "İstanbul hava durumu", "kontrol": ["city", "days"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "weather", "title": "İstanbul", "city": "İstanbul", "days": 1, "w": 3, "h": 2, "color": "mavi" } } },
+    { "istek": "İzmir için haftalık hava durumu göster", "kontrol": ["city", "days"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "weather", "title": "İzmir", "city": "İzmir", "days": 7, "w": 5, "h": 3, "color": "mavi" } } },
+    { "istek": "Tokyo'da saat kaç, hep göreyim", "kontrol": ["timezone"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "clock", "title": "Tokyo", "timezone": "Asia/Tokyo", "w": 3, "h": 2, "color": "mor" } } },
+    { "istek": "Not al: anneme doğum günü hediyesi bakılacak", "beklenen": { "action": "ekle", "message": "", "widget": { "type": "note", "title": "Hediye", "text": "Anneme doğum günü hediyesi bakılacak", "w": 3, "h": 2, "color": "sari" } } },
+    { "istek": "GitHub ve YouTube linklerini koy", "kontrol": ["links.length"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "link", "title": "Linkler", "links": [{ "name": "GitHub", "url": "https://github.com/" }, { "name": "YouTube", "url": "https://www.youtube.com/" }], "w": 3, "h": 2, "color": "beyaz" } } },
+    { "istek": "Sınav notlarımın grafiği: matematik 70, fizik 85, kimya 60", "kontrol": ["data.length", "data.1.value"], "beklenen": { "action": "ekle", "message": "", "widget": { "type": "chart", "title": "Sınav Notları", "kind": "bar", "unit": "", "data": [{ "label": "Matematik", "value": 70 }, { "label": "Fizik", "value": 85 }, { "label": "Kimya", "value": 60 }], "w": 5, "h": 3, "color": "yesil" } } }
+  ],
+  "tuval": [
+    { "id": "final001", "type": "countdown", "title": "Final", "target": "2027-01-15T09:00", "progress": false, "w": 4, "h": 2, "color": "mavi" },
+    { "id": "hava0001", "type": "weather", "title": "İstanbul", "city": "İstanbul", "days": 1, "w": 3, "h": 2, "color": "yesil" }
+  ],
+  "islemler": [
+    { "istek": "Geri sayıma ilerleme çubuğu ekle", "kontrol": ["target", "progress"], "beklenen": { "action": "guncelle", "id": "final001", "message": "", "widget": { "type": "countdown", "title": "Final", "target": "2027-01-15T09:00", "progress": true, "w": 4, "h": 2, "color": "mavi" } } },
+    { "istek": "Hava durumu kutusunu sağ üste taşı", "kontrol": ["city", "days"], "beklenen": { "action": "guncelle", "id": "hava0001", "position": "ust-sag", "message": "", "widget": { "type": "weather", "title": "İstanbul", "city": "İstanbul", "days": 1, "w": 3, "h": 2, "color": "yesil" } } },
+    { "istek": "Hava durumunu sil", "beklenen": { "action": "sil", "id": "hava0001", "message": "" } },
+    { "istek": "Bana bir şarkı çal", "beklenen": { "action": "reddet", "message": "Şarkı çalamam ama link kutusu yapabilirim." } }
+  ]
+}

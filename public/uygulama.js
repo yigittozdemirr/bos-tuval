@@ -101,7 +101,7 @@ function izgaraKur() {
   sutun = innerWidth < 700 ? DAR : GENIS
   izgara = GridStack.init({
     column: sutun, cellHeight: 92, margin: 6, mode: 'float', alwaysShowResizeHandle: 'mobile',
-    draggable: { handle: '.grid-stack-item-content', cancel: 'input,textarea,button,a,label' },
+    draggable: { handle: '.grid-stack-item-content', cancel: 'input,textarea,button,a,label', pause: 120 },
   }, $('tuval'))
   izgara.on('change', () => {
     if (ciziliyor) return
@@ -353,6 +353,9 @@ $('giris-formu').onsubmit = e => {
 $('cikis').onclick = oturumKapat
 $('istek-formu').onsubmit = e => { e.preventDefault(); gonder($('istek').value) }
 $('hedef').onclick = () => sec(secili)
+// pause: sürüklenen kutu, üstünden geçtiği kutuları hemen itmesin. Duraklamadan bırakılınca gridstack 14.1.1 son yeri
+// atlıyor; bırakma anında yerleşimi kendimiz tetikliyoruz (window, gridstack'in document dinleyicisinden önce çalışır).
+addEventListener('mouseup', e => document.querySelector('.ui-draggable-dragging')?.ddElement?.ddDraggable?._callDrag(e), true)
 // Dokunmatik ekranda üzerine gelme yok: kutuya dokununca düğmeleri açılır.
 $('tuval').addEventListener('click', e => {
   const k = e.target.closest('.kutu')

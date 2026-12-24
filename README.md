@@ -89,7 +89,7 @@ Kendi Vercel hesabında yayınlamak için: `npx vercel env add GEMINI_API_KEY pr
 | Test | Komut | Sonuç (24 Aralık 2026) |
 |---|---|---|
 | Şema ve sunucu | `npm test` | 9/9 |
-| Tarayıcı: Z1–Z7, Z9, XSS, telefon ve 3 ekran görüntüsü karşılaştırması | `npm run test:e2e` | 13/13 |
+| Tarayıcı: Z1–Z7, Z9, XSS, telefon ve 3 ekran görüntüsü karşılaştırması | `npm run test:e2e` | 14/14 |
 | Golden set, gerçek Gemini | `npm run eval` | 14/14 |
 
 Tarayıcı testleri sahte LLM cevabı kullanır ve yüklü Microsoft Edge ile çalışır. Referans görüntüler Windows'ta alındı; başka işletim sisteminde yazı çizimi farklı olduğu için yenilenmeleri gerekir.

@@ -11,6 +11,7 @@ const klasor = mkdtempSync(join(tmpdir(), 'demo-'))
 const tarayici = await chromium.launch({ channel: 'msedge' })
 const baglam = await tarayici.newContext({ viewport: boy, recordVideo: { dir: klasor, size: boy }, locale: 'tr-TR', timezoneId: 'Europe/Istanbul', colorScheme: 'light' })
 const page = await baglam.newPage()
+const kayitBasi = Date.now()
 page.setDefaultTimeout(30_000)
 const dur = ms => page.waitForTimeout(ms)
 
@@ -26,9 +27,9 @@ const giydir = () => page.evaluate(y => {
   document.body.append(i)
   addEventListener('mousemove', e => { i.style.left = `${e.clientX}px`; i.style.top = `${e.clientY}px` }, true)
 }, yazi)
-const foto = async (path, tam = false) => {
+const foto = async path => {
   await page.evaluate(() => document.querySelectorAll('[id^=demo-]').forEach(e => { e.hidden = true }))
-  await page.screenshot({ path, fullPage: tam })
+  await page.screenshot({ path })
   await page.evaluate(() => document.querySelectorAll('[id^=demo-]').forEach(e => { e.hidden = false }))
 }
 const anlat = async y => { yazi = y; await giydir(); await dur(900) }
@@ -43,6 +44,7 @@ const cek = async (dx, dy) => {
 }
 
 await page.goto(adres)
+const bosSure = (Date.now() - kayitBasi) / 1000 // sayfa yüklenene kadarki beyaz ekran videodan kesilir
 await anlat('Giriş yapıyorum')
 await page.getByLabel('Kullanıcı adın').pressSequentially('yigit', { delay: 90 })
 await tikla(page.getByRole('button', { name: 'Tuvalimi aç' }))
@@ -79,12 +81,12 @@ await dur(1300)
 await anlat('Taşıma ve boyutlandırma')
 const yapilacak = page.locator('.kutu.todo')
 await git(yapilacak, { x: 90, y: 22 })
-await cek(-420, 330)
+await cek(-420, 288)
 const b = await yapilacak.boundingBox()
 await git(yapilacak, { x: b.width - 14, y: b.height - 14 })
 await cek(215, -92)
-const son = await yapilacak.evaluate(e => { const n = e.closest('.grid-stack-item').gridstackNode; return [n.w, n.h].join() })
-if (son !== '5,2') throw new Error(`Taşıma/boyutlandırma beklenen gibi olmadı: ${son}`)
+const son = await yapilacak.evaluate(e => { const n = e.closest('.grid-stack-item').gridstackNode; return [n.x, n.y, n.w, n.h].join() })
+if (son !== '5,3,5,2') throw new Error(`Taşıma/boyutlandırma beklenen gibi olmadı: ${son}`)
 
 await anlat('Var olan kutuyu iyileştirme')
 await soyle('Geri sayıma ilerleme çubuğu ekle')
@@ -100,7 +102,7 @@ await soyle('Sınav notlarımın grafiği: matematik 70, fizik 85, kimya 60')
 await sakla()
 await page.mouse.move(640, 5)
 await dur(7200) // bildirim kapansın
-await foto('docs/dolu-tuval.png', true)
+await foto('docs/dolu-tuval.png')
 
 await anlat('Silme de onay istiyor')
 await soyle('Hava durumunu sil')
@@ -115,6 +117,6 @@ await dur(3000)
 
 const video = page.video()
 await baglam.close()
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', await video.path(), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'docs/demo.mp4'])
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', await video.path(), '-ss', String(bosSure), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'docs/demo.mp4'])
 await tarayici.close()
 rmSync(klasor, { recursive: true })

@@ -70,6 +70,21 @@ test('Z5 Z7: sürüklenen ve boyutlanan kutu yenilemeden sonra yerinde kalır', 
   expect(await yer(k)).toEqual([4, 2, 6, 3])
 })
 
+test('Z5: kutu, diğer kutuların altındaki boşluğa bırakılabilir ve onları itmez', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.addInitScript(() => {
+    const n = (id, x, w, h) => ({ id, type: 'note', title: id, text: 'x', w, h, niyetler: [], yer: { 12: { x, y: 0, w, h } } })
+    localStorage['tuval:oturum'] = 'ali'
+    localStorage['tuval:kutular:ali'] = JSON.stringify([n('sol', 0, 4, 2), n('orta', 4, 5, 3), n('sag', 9, 3, 3)])
+  })
+  await page.goto('/')
+  const sag = kutular(page).filter({ hasText: 'sag' })
+  const b = await sag.boundingBox()
+  await page.mouse.move(b.x + 90, b.y + 22); await page.mouse.down(); await page.mouse.move(b.x - 330, b.y + 310, { steps: 40 }); await page.mouse.up()
+  await expect.poll(() => yer(sag)).toEqual([5, 3, 3, 3])
+  expect(await yer(kutular(page).filter({ hasText: 'orta' }))).toEqual([4, 0, 5, 3])
+})
+
 test('Z6: kutu iyileştirilir, reddedilirse eski hali döner; silinir ve geri alınır', async ({ page }) => {
   const iyilestir = g => ({ action: 'guncelle', id: g.secili, message: 'Çubuk ekledim.', widget: kutu({ progress: true }) })
   await llm(page, ekle(), iyilestir, iyilestir, g => ({ action: 'sil', id: g.kutular[0].id, message: '' }))

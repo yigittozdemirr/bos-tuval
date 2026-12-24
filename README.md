@@ -3,7 +3,7 @@
 Bomboş başlayan, ne istediğini söyledikçe dolan kişisel web sayfası. "Final sınavıma geri sayım koy" dersin, kutun önizleme olarak gelir, "Saklayayım mı?" diye sorar. Evet dersen tuvaline sabitlenir.
 
 - **Canlı:** https://bos-tuval.vercel.app
-- **Demo videosu:** [docs/demo.mp4](docs/demo.mp4)
+- **Demo videosu (YouTube):** https://youtu.be/_kZIMicCH1U
 
 | Boş tuval | Önizleme ve onay |
 |---|---|

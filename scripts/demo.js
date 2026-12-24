@@ -26,6 +26,11 @@ const giydir = () => page.evaluate(y => {
   document.body.append(i)
   addEventListener('mousemove', e => { i.style.left = `${e.clientX}px`; i.style.top = `${e.clientY}px` }, true)
 }, yazi)
+const foto = async (path, tam = false) => {
+  await page.evaluate(() => document.querySelectorAll('[id^=demo-]').forEach(e => { e.hidden = true }))
+  await page.screenshot({ path, fullPage: tam })
+  await page.evaluate(() => document.querySelectorAll('[id^=demo-]').forEach(e => { e.hidden = false }))
+}
 const anlat = async y => { yazi = y; await giydir(); await dur(900) }
 const git = async (l, konum) => { const b = await l.boundingBox(); await page.mouse.move(b.x + (konum?.x ?? b.width / 2), b.y + (konum?.y ?? b.height / 2), { steps: 22 }) }
 const tikla = async l => { await git(l); await dur(250); await l.click() }
@@ -43,7 +48,7 @@ await page.getByLabel('Kullanıcı adın').pressSequentially('yigit', { delay: 9
 await tikla(page.getByRole('button', { name: 'Tuvalimi aç' }))
 await anlat('Tuval bomboş')
 await dur(1200)
-await page.screenshot({ path: 'docs/bos-tuval.png' })
+await foto('docs/bos-tuval.png')
 
 await anlat('1. kutu: eksik bilgiyi uydurmuyor, soruyor')
 await soyle('Final sınavıma geri sayım koy')
@@ -52,7 +57,7 @@ await dur(1500)
 await soyle('15 Ocak saat 09:00')
 await page.locator('#evet').waitFor()
 await dur(600)
-await page.screenshot({ path: 'docs/onizleme.png' })
+await foto('docs/onizleme.png')
 await sakla()
 
 await anlat('2. kutu: haftalık hava durumu')
@@ -74,10 +79,12 @@ await dur(1300)
 await anlat('Taşıma ve boyutlandırma')
 const yapilacak = page.locator('.kutu.todo')
 await git(yapilacak, { x: 90, y: 22 })
-await cek(430, 200)
+await cek(-420, 330)
 const b = await yapilacak.boundingBox()
 await git(yapilacak, { x: b.width - 14, y: b.height - 14 })
-await cek(215, 20)
+await cek(215, -92)
+const son = await yapilacak.evaluate(e => { const n = e.closest('.grid-stack-item').gridstackNode; return [n.w, n.h].join() })
+if (son !== '5,2') throw new Error(`Taşıma/boyutlandırma beklenen gibi olmadı: ${son}`)
 
 await anlat('Var olan kutuyu iyileştirme')
 await soyle('Geri sayıma ilerleme çubuğu ekle')
@@ -93,8 +100,7 @@ await soyle('Sınav notlarımın grafiği: matematik 70, fizik 85, kimya 60')
 await sakla()
 await page.mouse.move(640, 5)
 await dur(7200) // bildirim kapansın
-await page.evaluate(() => document.getElementById('demo-yazi').remove())
-await page.screenshot({ path: 'docs/dolu-tuval.png', fullPage: true })
+await foto('docs/dolu-tuval.png', true)
 
 await anlat('Silme de onay istiyor')
 await soyle('Hava durumunu sil')

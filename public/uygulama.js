@@ -139,7 +139,6 @@ function uygula(karar, niyet) {
   if (karar.action === 'ekle' && kutular.length >= EN_COK_KUTU) return bildir(`Tuvalde en çok ${EN_COK_KUTU} kutu olabilir. Önce birini sil.`)
 
   if (!ayniOneri) onizleme = { islem: karar.action, yedek: structuredClone(kutular) }
-  onizleme.mesaj = karar.message
   if (karar.action === 'sil') {
     onizleme.id = karar.id
   } else {
@@ -237,7 +236,10 @@ function iskeleCiz() {
   const satir = []
   if (onizleme) {
     const silme = onizleme.islem === 'sil'
-    satir.push(el('div', {}, el('strong', {}, silme ? 'Sileyim mi?' : 'Saklayayım mı?'), el('p', {}, onizleme.mesaj ?? '')),
+    const { title } = bul(onizleme.id)
+    // Modelin mesajı "eklendi" diyebiliyor; kutu daha saklanmadığı için metni kod yazar.
+    const aciklama = { ekle: `"${title}" kutusunu hazırladım.`, guncelle: `"${title}" kutusunun yeni hali bu.`, sil: `"${title}" kutusu tuvalden kalkacak.` }[onizleme.islem]
+    satir.push(el('div', {}, el('strong', {}, silme ? 'Sileyim mi?' : 'Saklayayım mı?'), el('p', {}, aciklama)),
       el('div', { className: 'dugmeler' }, el('button', { type: 'button', id: 'evet', className: 'ana', onclick: evet }, silme ? 'Evet, sil' : 'Evet, sakla'),
         el('button', { type: 'button', id: 'hayir', onclick: hayir }, 'Hayır')))
   } else if (soru) {

@@ -164,6 +164,27 @@ test('kutu metnindeki HTML çalışmaz, düz yazı görünür', async ({ page })
   expect(await page.evaluate(() => window.xss)).toBeUndefined()
 })
 
+test('telefon: dokununca düğmeler açılır, kutu silinir; geniş ekran yeri korunur', async ({ browser }) => {
+  const baglam = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true })
+  const page = await baglam.newPage()
+  await page.addInitScript(() => {
+    localStorage['tuval:oturum'] = 'ali'
+    localStorage['tuval:kutular:ali'] ??= JSON.stringify(['a', 'b'].map((id, i) => ({ id, type: 'note', title: `Not ${id}`, text: 'x', w: 4, h: 2, niyetler: [], yer: { 12: { x: 6, y: i * 2, w: 4, h: 2 } } })))
+  })
+  await page.goto('/')
+  await expect(kutular(page)).toHaveCount(2)
+  const ilk = kutular(page).filter({ hasText: 'Not a' })
+  const silDugmesi = ilk.getByRole('button', { name: 'Sil', exact: true })
+  await expect(ilk.locator('.islemler')).toHaveCSS('opacity', '0')
+  await ilk.tap({ position: { x: 40, y: 80 } })
+  await expect(ilk.locator('.islemler')).toHaveCSS('opacity', '1')
+  await silDugmesi.tap()
+  await expect(kutular(page)).toHaveCount(1)
+  const kayit = await page.evaluate(() => JSON.parse(localStorage['tuval:kutular:ali']))
+  expect(kayit.map(k => k.yer[12])).toEqual([{ x: 6, y: 2, w: 4, h: 2 }])
+  await baglam.close()
+})
+
 const SABIT = [
   { ...kutu({ progress: true, w: 5 }), yer: { 12: { x: 0, y: 0, w: 5, h: 2 } } },
   { ...kutu({ type: 'weather', title: 'İstanbul', city: 'İstanbul', days: 7, color: 'yesil' }), yer: { 12: { x: 5, y: 0, w: 4, h: 3 } } },
